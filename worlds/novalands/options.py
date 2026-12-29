@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle
+from Options import Choice, OptionGroup, PerGameCommonOptions, Range, Toggle, DefaultOnToggle
 
 from typing import TYPE_CHECKING
 
@@ -56,10 +56,6 @@ class MuseumDioramaCount(Range):
     default = 20
     display_name = "Museum Diorama Count"
 
-class BossChecks(DefaultOnToggle):
-    """Adds 3 Locations for defeating and befriending bosses"""
-    display_name = "Boss Checks"
-
 class MuseumChecks(Choice):
     """Adds 8 or 40 Locations for completing Museum Dioramas or Rooms"""
     option_off = 0
@@ -88,7 +84,6 @@ class TrapPercentage(Range):
 class NovaLandsOptions(PerGameCommonOptions):
     goal: Goal
     museum_diorama_count: MuseumDioramaCount
-    boss_checks: BossChecks
     automation_handling: AutomationHandling
     museum_checks: MuseumChecks
     level_checks: LevelChecks
@@ -104,7 +99,6 @@ options_presets = {
         "automation_handling": 1,
         "goal": 2,
         "museum_diorama_count": 20,
-        "boss_checks": True,
         "museum_checks": 1,
         "level_checks": 30,
         "trap_percentage": 80

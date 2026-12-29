@@ -189,7 +189,7 @@ def set_all_location_rules(world: NovaLandsWorld) -> None:
     set_rule(world.get_location("Steel"), lambda state: state.has_all(["Mass Production II", "Iron Ingot", "Copper Ingot", "Electric Furnace"], world.player))
     set_rule(world.get_location("Glass"), lambda state: state.has_all(["Mass Production II", "Electric Furnace", "Sand"], world.player))
     set_rule(world.get_location("Plastic"), lambda state: state.has_all(["Advanced Production II", "Industrial Refinery", "Stretshroom"], world.player))
-    set_rule(world.get_location("Plasteel"), lambda state: state.has_all(["Advanced Production III", "Industrial Refinery", "Plastic", "Steel", "Desert Island", "Ranching II", "Ranching III", "Grass Island"], world.player))
+    set_rule(world.get_location("Plasteel"), lambda state: state.has_all(["Advanced Production III", "Industrial Refinery", "Plastic", "Steel", "Desert Island", "Ranching II", "Ranching III", "Grass Island", "Skill: Apiculture"], world.player))
     set_rule(world.get_location("Electronic Parts"), lambda state: state.has_all(["Complex Production I", "Assembler", "Plasteel"], world.player) and state.has_any(["Rock Island", "Desert Island"], world.player))
     set_rule(world.get_location("Titanium Ingot"), lambda state: state.has_all(["Superhard Minerals", "Furnace", "Titanium Ore"], world.player))
     set_rule(world.get_location("Titanium Ore"), lambda state: state.has_all(["Metallic Island"], world.player) and state.has_any(["Energy Rifle", "Superhard Minerals", "Fighter Bot"], world.player))
@@ -221,13 +221,13 @@ def set_all_location_rules(world: NovaLandsWorld) -> None:
     set_rule(world.get_location("Build Plastic"), lambda state: state.has_any(["Plastic", "Skill: Master Builder"], world.player))
     set_rule(world.get_location("Build Plasteel"), lambda state: state.has_any(["Plasteel", "Skill: Master Builder"], world.player))
 
-    set_rule(world.get_location("Furnace"), lambda state: state.has_any(["Stone", "Skill: Building Manual"], world.player) or state.has_all(["Advanced Production II", "Build Moddular Brick", "Build Steel", "Build Plastic", "Power"], world.player))
-    set_rule(world.get_location("Electric Furnace"), lambda state: state.has_all(["Mass Production II", "Build Moddular Brick", "Build Iron Ingot", "Build Copper Ingot", "Power"], world.player) or state.has_all(["Advanced Production III", "Build Moddular Brick", "Build Steel", "Build Plastic", "Power"], world.player))
-    set_rule(world.get_location("Industrial Refinery"), lambda state: state.has_all(["Advanced Production II", "Build Moddular Brick", "Build Steel", "Power"], world.player))
-    set_rule(world.get_location("Assembler"), lambda state: state.has_all(["Complex Production I", "Build Plasteel", "Build Moddular Brick", "Build Steel", "Power"], world.player))
-    set_rule(world.get_location("Biome Scanner"), lambda state: state.has_all(["Build Moddular Brick", "Build Steel", "Explorer Needs III"], world.player))
+    set_rule(world.get_location("Furnace"), lambda state: state.has_any(["Stone", "Skill: Building Manual"], world.player) or state.has_all(["Advanced Production II", "Build Modular Brick", "Build Steel", "Build Plastic", "Power"], world.player))
+    set_rule(world.get_location("Electric Furnace"), lambda state: state.has_all(["Mass Production II", "Build Modular Brick", "Build Iron Ingot", "Build Copper Ingot", "Power"], world.player) or state.has_all(["Advanced Production III", "Build Modular Brick", "Build Steel", "Build Plastic", "Power"], world.player))
+    set_rule(world.get_location("Industrial Refinery"), lambda state: state.has_all(["Advanced Production II", "Build Modular Brick", "Build Steel", "Power"], world.player))
+    set_rule(world.get_location("Assembler"), lambda state: state.has_all(["Complex Production I", "Build Plasteel", "Build Modular Brick", "Build Steel", "Power"], world.player))
+    set_rule(world.get_location("Biome Scanner"), lambda state: state.has_all(["Build Modular Brick", "Build Steel", "Explorer Needs III"], world.player))
 
-    set_rule(world.get_location("Power"), lambda state: state.has_all(["Power I", "Build Iron Ingot", "Build Moddular Brick"], world.player))
+    set_rule(world.get_location("Power"), lambda state: state.has_all(["Power I", "Build Iron Ingot", "Build Modular Brick"], world.player))
     set_rule(world.get_location("Fighter Bot"), lambda state: state.has_all(["Automation II", "Build Steel", "Explorer Needs I"], world.player))
     # Location rules work no differently from Entrance rules.
     # Most of our locations are chests that can simply be opened by walking up to them.

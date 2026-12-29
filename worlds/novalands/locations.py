@@ -225,9 +225,12 @@ def create_regular_locations(world: NovaLandsWorld) -> None:
             "Research Hypercomputer"
         ]
     )
+    a=40
+    if world.options.museum_checks == 2: a+=40
+    elif world.options.museum_checks == 1: a+=5
     Researches.add_locations(Researches_locations, NovaLandsLocation)
     Level_locations = get_location_names_with_ids(
-        [f"Level {level}" for level in range(1, world.options.level_checks + 1)]
+        [f"Level {level}" for level in range(1, max(world.options.level_checks, 71-a) + 1)]
     )
     Researches.add_locations(Level_locations, NovaLandsLocation)
     Islands_locations = get_location_names_with_ids(
