@@ -99,7 +99,57 @@ LOCATION_NAME_TO_ID = {
     "Museum: 3 Behemittium Dioramas" : 383,
     "Museum: 4 Behemittium Dioramas" : 384,
     "Museum: 5 Behemittium Dioramas" : 385,
-    "Museum: Behemittium Room" : 386
+    "Museum: Behemittium Room" : 386,
+    "Level 1": 401,
+    "Level 2": 402,
+    "Level 3": 403,
+    "Level 4": 404,
+    "Level 5": 405,
+    "Level 6": 406,
+    "Level 7": 407,
+    "Level 8": 408,
+    "Level 9": 409,
+    "Level 10": 410,
+    "Level 11": 411,
+    "Level 12": 412,
+    "Level 13": 413,
+    "Level 14": 414,
+    "Level 15": 415,
+    "Level 16": 416,
+    "Level 17": 417,
+    "Level 18": 418,
+    "Level 19": 419,
+    "Level 20": 420,
+    "Level 21": 421,
+    "Level 22": 422,
+    "Level 23": 423,
+    "Level 24": 424,
+    "Level 25": 425,
+    "Level 26": 426,
+    "Level 27": 427,
+    "Level 28": 428,
+    "Level 29": 429,
+    "Level 30": 430,
+    "Level 31": 431,
+    "Level 32": 432,
+    "Level 33": 433,
+    "Level 34": 434,
+    "Level 35": 435,
+    "Level 36": 436,
+    "Level 37": 437,
+    "Level 38": 438,
+    "Level 39": 439,
+    "Level 40": 440,
+    "Level 41": 441,
+    "Level 42": 442,
+    "Level 43": 443,
+    "Level 44": 444,
+    "Level 45": 445,
+    "Level 46": 446,
+    "Level 47": 447,
+    "Level 48": 448,
+    "Level 49": 449,
+    "Level 50": 450,
 }
 
 
@@ -176,6 +226,10 @@ def create_regular_locations(world: NovaLandsWorld) -> None:
         ]
     )
     Researches.add_locations(Researches_locations, NovaLandsLocation)
+    Level_locations = get_location_names_with_ids(
+        [f"Level {level}" for level in range(1, world.options.level_checks + 1)]
+    )
+    Researches.add_locations(Level_locations, NovaLandsLocation)
     Islands_locations = get_location_names_with_ids(
         [
             "Moschillar",
@@ -277,9 +331,13 @@ def create_events(world: NovaLandsWorld) -> None:
     # However, it is worth understanding how the actual creation of regions and locations works,
     # That way, we're not just mindlessly copy-pasting! :)
     Researches.add_event("Iron Ingot", "Iron Ingot")
+    Researches.add_event("Build Iron Ingot", "Build Iron Ingot")
     Researches.add_event("Copper Ingot", "Copper Ingot")
+    Researches.add_event("Build Copper Ingot", "Build Copper Ingot")
     Researches.add_event("Steel", "Steel")
+    Researches.add_event("Build Steel", "Build Steel")
     Researches.add_event("Glass", "Glass")
+    Researches.add_event("Build Glass", "Build Glass")
     Researches.add_event("Power", "Power")
     Researches.add_event("Bone", "Bone")
     Researches.add_event("Biome Scanner", "Biome Scanner")
@@ -287,6 +345,7 @@ def create_events(world: NovaLandsWorld) -> None:
     Researches.add_event("Electric Furnace", "Electric Furnace")
     Researches.add_event("Berry", "Berry")
     Researches.add_event("Modular Brick", "Modular Brick")
+    Researches.add_event("Build Modular Brick", "Build Modular Brick")
     Researches.add_event("Stone", "Stone")
     Researches.add_event("Twig", "Twig")
     Captures.add_event("Antork Capsule", "Antork Capsule")
@@ -313,7 +372,9 @@ def create_events(world: NovaLandsWorld) -> None:
     Researches2.add_event("Super Control Unit", "Super Control Unit")
     Captures.add_event("Moschy Capsule", "Moschy Capsule")
     Researches2.add_event("Plastic", "Plastic")
+    Researches.add_event("Build Plastic", "Build Plastic")
     Researches2.add_event("Plasteel", "Plasteel")
+    Researches.add_event("Build Plasteel", "Build Plasteel")
     Researches2.add_event("Electronic Parts", "Electronic Parts")
     Researches2.add_event("Titanium Ore", "Titanium Ore")
     Researches2.add_event("Titanium Ingot", "Titanium Ingot")

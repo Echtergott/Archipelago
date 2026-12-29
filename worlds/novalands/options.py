@@ -56,23 +56,30 @@ class MuseumDioramaCount(Range):
     default = 20
     display_name = "Museum Diorama Count"
 
-class BossChecks(Toggle):
-    """Adds Locations for defeating and befriending bosses"""
+class BossChecks(DefaultOnToggle):
+    """Adds 3 Locations for defeating and befriending bosses"""
     display_name = "Boss Checks"
 
 class MuseumChecks(Choice):
-    """Adds Locations for completing Museum Dioramas or Rooms"""
+    """Adds 8 or 40 Locations for completing Museum Dioramas or Rooms"""
     option_off = 0
     option_room = 1
     option_diorama = 2
     default = 1
     display_name = "Museum Checks"
 
+class LevelChecks(Range):
+    """Adds Locations for earning Exp. The more locations there are the more has to be earned in total. Note that there have to be at least 38 (29 if Automation Logic is set to Starting) Locations not from Research for Generation to succeed."""
+    range_start = 0
+    range_end = 50
+    default = 30
+    display_name = "Level Checks"
+
 class TrapPercentage(Range):
     """The percentage of traps that will be placed in the world. This option is only relevant if the Goal is set to Moschillar, Drameleon or Tunasa."""
     range_start = 0
     range_end = 100
-    default = 80
+    default = 40
     display_name = "Trap Percentage"
 
 # We must now define a dataclass inheriting from PerGameCommonOptions that we put all our options in.
@@ -84,7 +91,9 @@ class NovaLandsOptions(PerGameCommonOptions):
     boss_checks: BossChecks
     automation_handling: AutomationHandling
     museum_checks: MuseumChecks
+    level_checks: LevelChecks
     trap_percentage: TrapPercentage
+
 
 # If we want to group our options by similar type, we can do so as well. This looks nice on the website.
 
@@ -97,6 +106,7 @@ options_presets = {
         "museum_diorama_count": 20,
         "boss_checks": True,
         "museum_checks": 1,
+        "level_checks": 30,
         "trap_percentage": 80
     },
 }
